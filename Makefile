@@ -14,8 +14,7 @@ tdda-check: user_data.parquet
 	tdda detect user_data.parquet \
                     precooked/posit_constraints.tdda \
                     bads2.parquet \
-                    --polars --per-constraint --interleave \
-                    --report html --key user_id --dense
+                    --polars --per-constraint --interleave
 	tdda cat --polars bads2.parquet
 
 tdda-api:

@@ -11,7 +11,7 @@ That post discusses 9 Python data validation libraries for Polars
 dataframes, but does not include the open-source Python `tdda` library,
 which is available as
 
-    pip install -U tdda
+    python -m pip install -U tdda
 
 etc., and lives at
 

@@ -44,4 +44,3 @@ bads = detection.detected()
 
 heading('FAILING RECORDS AS DATAFRAME:')
 print(bads)
-
