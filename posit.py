@@ -15,6 +15,9 @@ user_data = pl.DataFrame({
     "score": [85.5, 92.0, 78.3, 88.7, 95.2]
 })
 
+heading('THE INPUT DATA:')
+print(user_data)
+
 constraints = discover(user_data, 'constraints.tdda', inc_rex=True)
 heading('AUTO-DISCOVERED CONSTRAINTS:')
 print(constraints)
@@ -28,12 +31,14 @@ heading('VERIFICATION WITH HAND-TIGHTENED:')
 print(verification)
 
 heading('VERIFICATION AS DATAFRAME:')
+pl.Config.set_tbl_cols(-1)
 print(verification.to_dataframe())
 
 heading('VERIFICATION OF INDIVIDUAL FAILURES AS DATAFRAME:')
 
-detection = detect(user_data, constraints,
-                   per_constraint=True, output_fields=[], dense=True)
+detection = detect(user_data, constraints, per_constraint=True,
+                   interleave=True, dense=True)
+
 print(detection, end='\n\n')
 bads = detection.detected()
 

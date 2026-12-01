@@ -1,0 +1,54 @@
+{
+    "creation_metadata": {
+        "local_time": "2026-12-01T17:04:31",
+        "utc_time": "2026-12-01T17:04:31+00:00",
+        "creator": "TDDA 3.3.00",
+        "host": "gardot.local",
+        "user": "njr",
+        "n_records": 5,
+        "n_selected": 5,
+        "tddafile": "constraints.tdda"
+    },
+    "fields": {
+        "user_id": {
+            "type": "int",
+            "min": 1,
+            "max": 5,
+            "sign": "positive",
+            "max_nulls": 0,
+            "no_duplicates": true
+        },
+        "age": {
+            "type": "int",
+            "min": 22,
+            "max": 95,
+            "sign": "positive",
+            "max_nulls": 0,
+            "no_duplicates": true
+        },
+        "email": {
+            "type": "string",
+            "min_length": 13,
+            "max_length": 17,
+            "max_nulls": 0,
+            "no_duplicates": true,
+            "rex": [
+                "^invalid\\-email$",
+                "^([a-z]{4})([0-9])@example\\.com$"
+            ]
+        },
+        "score": {
+            "type": "real",
+            "min": 78.3,
+            "max": 95.2,
+            "sign": "positive",
+            "max_nulls": 0
+        }
+    },
+    "dataset": {
+        "allowed_fields": [],
+        "required_fields": [
+            "*"
+        ]
+    }
+}
