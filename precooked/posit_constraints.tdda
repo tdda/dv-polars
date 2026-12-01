@@ -1,0 +1,22 @@
+{
+    "fields": {
+        "user_id": {
+            "type": "int",
+            "sign": "positive"
+        },
+        "age": {
+            "type": "int",
+            "min": 18,
+            "max": 80
+        },
+        "email": {
+            "type": "string",
+            "rex": ["^[^@]+@[^@]+\\.[^@]+$"]
+        },
+        "score": {
+            "type": "real",
+            "min": 0,
+            "max": 100
+        }
+    }
+}
